@@ -47,7 +47,7 @@ This project is licensed under the terms of the 2-Clause BSD License [Copyright 
 ![Schematic](assets/images/Schematic.png)
 
 ### wMBusModeCFormatAScanner
-This tool prints some received information from meters on a serial console (Baudrate 115200). The corresponding [sketch](/wMBusModeCFormatAScanner) can be used to collect serial numbers, device types and timestamps for meters within your reception range. The output can changed with the REDUCEDSERIALPRINT define in the [sketch](/wMBusModeCFormatAScanner/wMBusModeCFormatAScanner.ino):
+This tool prints some received information from meters on a serial console (Baudrate 115200). The corresponding [sketch](/wMBusModeCFormatAScanner) can be used to collect serial numbers, device types and timestamps for meters within your reception range. The output can changed with the REDUCEDSERIALPRINT define in the [wMBusModeCFormatAScanner.ino](/wMBusModeCFormatAScanner/wMBusModeCFormatAScanner.ino):
 - "#define REDUCEDSERIALPRINT" not commented out = Print every received meter frame
 - "#define REDUCEDSERIALPRINT" commented out = Print a table, with one line for every meter
 
@@ -102,7 +102,7 @@ When Payload was detected the word "Payload: " is printed first followed by:
 
 ![wMBusQnodeScanner Sample output](assets/images/wMBusQnodeScanner_SampleOutput.png)
 - The M-Field and the manufacturer string "LSE" in the first column looks normal
-- [Device type](#devicetypes) in second column and the serial number in third column is changing over time => This could be a proprietary (or at least unknown for me) format
+- [Device type](#device-types) in second column and the serial number in third column is changing over time => This could be a proprietary (or at least unknown for me) format
 - Green nibble is increasing every ~10 (sometimes 12) minutes from 0 to f
 - Red nibble is different between different Q node-Senders (for example one Q node sends 0 and the other 1)
 - Orange nibble is 03 every ~10 minutes, when payload is in the frame but sometimes also 0
