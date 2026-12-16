@@ -41,7 +41,7 @@ This project is licensed under the terms of the 2-Clause BSD License [Copyright 
 
 ### Used Arduino development environment
 
-- Arduino IDE 1.8.19
+- Arduino IDE 1.8.19 (2.x should also work)
 - arduino-esp32 3.3.11
 
 ### Schematic
@@ -59,7 +59,7 @@ This tool prints some received information from meters on a serial console (Baud
 The sketch prints received frames as format A (EN 13757-4) and displays some of them as "MAN;TYPE;SERIAL_NBR;RSSI;LQI"
   - MAN = M-Field converted as [manufacturer string](#manufacturer-strings)
   - TYPE = [Device type](#device-types) from last byte of the A-Field
-  - SERIAL_NBR = Serial number from the first 4 bytes of the A-Field
+  - SERIAL_NBR = Serial number/manufacturer ID from the first 4 bytes of the A-Field
   - RSSI = Received Signal Strength Indicator from the CC1101 receiver, not from the frame content
   - LQI = Link Quality Indicator from the CC1101 receiver, not from the frame content
 
@@ -89,14 +89,14 @@ This tool prints some received information from Q nodes on a serial console (Bau
 The sketch prints received frames as format A (EN 13757-4) and displays some of them as "MAN;TYPE;SERIAL_NBR;RSSI"
   - MAN = M-Field converted as [manufacturer string](#manufacturer-strings)
   - TYPE = Device type from last byte of the A-Field
-  - SERIAL_NBR = Serial number from the first 4 bytes of the A-Field
+  - SERIAL_NBR = Serial number/manufacturer ID from the first 4 bytes of the A-Field
   - RSSI =  Received Signal Strength Indicator from the CC1101 receiver, not from the frame content
 
 When Payload was detected the word "Payload: " is printed first followed by:
   - "Meter" and "MAN;TYPE;SERIAL_NBR"
     - MAN = M-Field converted as [manufacturer string](#manufacturer-strings)
     - TYPE = [Device type](#device-types) from last byte of the A-Field
-    - SERIAL_NBR = Serial number from the first 4 bytes of the A-Field
+    - SERIAL_NBR = Serial number/manufacturer ID from the first 4 bytes of the A-Field
   - or "Q node" and the serial number of a Q node
 
 #### Sample output (colored manually in a paint program to show some details)
