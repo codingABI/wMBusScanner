@@ -27,6 +27,7 @@ My understanding after using my tools:
   - sends in mode S format A in a proprietary (or at least unknown for me) format and protocol
     - every 2 minutes a frame without payload
     - every 10 minutes a frame with the payload of a meter or Q node device data
+    - In Sum: ~860 frames per day per node (~140 frames per day with a payload)
   - I don't understand most of the data structure, but in some frames a meter or the node serial number could be found.
 - The Q gateway receives the mode S format A from the Q nodes and can forward the meter data via GSM to the Q SMP internet platform.
 
@@ -40,7 +41,7 @@ This project is licensed under the terms of the 2-Clause BSD License [Copyright 
 
 ### Used Arduino development environment
 
-- Arduino IDE 2.3.4 or 1.8.19
+- Arduino IDE 1.8.19
 - arduino-esp32 3.3.11
 
 ### Schematic
@@ -83,7 +84,7 @@ To get the actual time the sketch needs you WiFi credentials in [secrets.h](/wMB
 
 ### wMBusQnodeScanner
 
-This tool prints some received information from Q nodes on a serial console (Baudrate 115200). The corresponding [sketch](/wMBusQnodeScanner) sketch can be used to collect all meters serial numbers in the Q AMR network (Also meters that are out of range for the [wMBusModeCFormatAScanner](#wmbusmodecformatascanner))
+This tool prints some received information from Q nodes on a serial console (Baudrate 115200). The corresponding [sketch](/wMBusQnodeScanner) sketch can be used to collect all meters and Q nodes serial numbers in the Q AMR network (Also meters and Q nodes that are out of range for the [wMBusModeCFormatAScanner](#wmbusmodecformatascanner))
 
 The sketch prints received frames as format A (EN 13757-4) and displays some of them as "MAN;TYPE;SERIAL_NBR;RSSI"
   - MAN = M-Field converted as [manufacturer string](#manufacturer-strings)
@@ -101,14 +102,13 @@ When Payload was detected the word "Payload: " is printed first followed by:
 #### Sample output (colored manually in a paint program to show some details)
 
 ![wMBusQnodeScanner Sample output](assets/images/wMBusQnodeScanner_SampleOutput.png)
-- The M-Field and the manufacturer string "LSE" in the first column looks normal
+- The M-Field and the manufacturer string "LSE" in the first column looks possible
 - [Device type](#device-types) in second column and the serial number in third column is changing over time => This could be a proprietary (or at least unknown for me) format
 - Green nibble is increasing every ~10 (sometimes 12) minutes from 0 to f
 - Red nibble is different between different Q node-Senders (for example one Q node sends 0 and the other 1)
 - Orange nibble is 03 every ~10 minutes, when payload is in the frame but sometimes also 0
 - Yellow byte is increasing every ~10 (sometimes 12) minutes, when payload is in the frame but the range is changing, for example 0x32-0x3C followed by 0x7C-0x87 followed by 0x3D-0x47 followed by 0x88-0x92 ...
-- In the frames without payload, sent every 2 minutes the teal byte is always 0x84
-- The Q node serial number after "Payload: Q node" is not the sending Q node
+- In the frames without payload, sent every 2 minutes the teal byte is different on different Q nodes, but static for each individual Q node (0x84, 0x71...)
 - Meters in payload seems to be in ascending order
 
 ### Device Types
@@ -123,6 +123,6 @@ During using the wMBusScanner I was able to identify the following types from th
 
 During using the wMBusScanner I was able to identify the following manufacturer strings from the M-Field:
 - QDS = Qundis
-- LSE = Qundis
+- LSE = Landis & Staefa electronic
 - EIE = Engelmann
 - DWZ = Deutsche Zählergesellschaft
