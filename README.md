@@ -84,7 +84,7 @@ To get the actual time the sketch needs you WiFi credentials in [secrets.h](/wMB
 
 ### wMBusQnodeScanner
 
-This tool prints some received information from Q nodes on a serial console (Baudrate 115200). The corresponding [sketch](/wMBusQnodeScanner) sketch can be used to collect all meters and Q nodes serial numbers in the Q AMR network (Also meters and Q nodes that are out of range for the [wMBusModeCFormatAScanner](#wmbusmodecformatascanner))
+This tool prints some received information from Q nodes on a serial console (Baudrate 115200). The corresponding [sketch](/wMBusQnodeScanner) can be used to collect all meters and Q nodes serial numbers in the Q AMR network (Also meters and Q nodes that are out of range for the [wMBusModeCFormatAScanner](#wmbusmodecformatascanner))
 
 The sketch prints received frames as format A (EN 13757-4) and displays some of them as "MAN;TYPE;SERIAL_NBR;RSSI"
   - MAN = M-Field converted as [manufacturer string](#manufacturer-strings)
